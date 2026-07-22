@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""os-sweep-report - render sweep-work/results.json as a markdown report."""
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS = os.path.join(ROOT, "sweep-work", "results.json")
+
+VERDICT_ORDER = ["CONVERTS", "INCOMPATIBLE", "CONVERT_FAIL", "SCHEMA_FAIL",
+                 "ERROR", "SKIPPED"]
+VERDICT_LABEL = {
+    "CONVERTS": "✅ Converts to IDP",
+    "INCOMPATIBLE": "❌ Incompatible layout",
+    "CONVERT_FAIL": "❌ Conversion failed",
+    "SCHEMA_FAIL": "❌ Schema invalid",
+    "ERROR": "⚠️ Harness/download error",
+    "SKIPPED": "⏭️ Skipped (size cap)",
+}
+
+
+def main():
+    path = sys.argv[1] if len(sys.argv) > 1 else RESULTS
+    results = json.load(open(path))
+    rows = list(results.values())
+
+    by = {}
+    for r in rows:
+        by.setdefault(r.get("result", "ERROR"), []).append(r)
+
+    print("# IDP conversion-compatibility sweep\n")
+    print(f"Raspberry Pi Imager OS list — Pi 5-capable images. "
+          f"{len(rows)} entries assessed.\n")
+    print("This measures whether `img2idp` produces a valid IDP artefact "
+          "(the conversion axis). It does **not** boot the image; booting is "
+          "a separate, power-sensitive axis (see notes).\n")
+
+    # counts
+    print("| Verdict | Count |")
+    print("|---|---|")
+    for v in VERDICT_ORDER:
+        if v in by:
+            print(f"| {VERDICT_LABEL[v]} | {len(by[v])} |")
+    print()
+
+    for v in VERDICT_ORDER:
+        if v not in by:
+            continue
+        print(f"## {VERDICT_LABEL[v]} ({len(by[v])})\n")
+        print("| OS | Layout | Detail |")
+        print("|---|---|---|")
+        for r in sorted(by[v], key=lambda x: x["name"]):
+            t = r.get("table") or {}
+            layout = ""
+            if t:
+                layout = f"{t.get('table','?')} {t.get('nparts','?')}p"
+                if t.get("extended"):
+                    layout += " +ext"
+            detail = r.get("reason", "")
+            if r.get("fs_types"):
+                detail = f"fs={r['fs_types']}"
+            print(f"| {r['name']} | {layout} | {detail} |")
+        print()
+
+
+if __name__ == "__main__":
+    main()

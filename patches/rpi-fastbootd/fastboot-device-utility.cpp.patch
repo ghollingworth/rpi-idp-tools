@@ -1,0 +1,18 @@
+diff --git a/fastboot/device/utility.cpp b/fastboot/device/utility.cpp
+index 90d8969..8f0c52f 100644
+--- a/fastboot/device/utility.cpp
++++ b/fastboot/device/utility.cpp
+@@ -37,6 +37,13 @@
+ #include <android-base/properties.h>
+ #include <android-base/strings.h>
+ #include <rpifwcrypto.h>
++
++#ifndef ARM_CRYPTO_KEY_STATUS_LOCKED
++// librpifwcrypto >= 20260626 split the single LOCKED bit into per-operation
++// locks. The semantic relied on here (block raw private-key export, leave
++// sign/hmac/pubkey usable) corresponds to READ_LOCKED.
++#define ARM_CRYPTO_KEY_STATUS_LOCKED ARM_CRYPTO_KEY_STATUS_READ_LOCKED
++#endif
+ #include <openssl/decoder.h>
+ #include <openssl/encoder.h>
+ #include <openssl/evp.h>

@@ -1,0 +1,33 @@
+# Disk images and their compressed forms — never commit (multi-GB)
+*.img
+*.img.xz
+*.img.gz
+*.img.zip
+*.img.bz2
+*.wic
+*.wic.bz2
+*.sparse
+*.simg
+
+# Build artefacts / working dirs
+gadget-build/
+gadget-stage/
+sweep-work/
+downloads/
+*.deb
+*.tar.xz
+boot.img
+bootfiles.bin
+*bootfiles.bin
+
+# Captured logs
+*.uart.log
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / OS
+.DS_Store
+*.swp

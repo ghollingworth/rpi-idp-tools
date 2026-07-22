@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""idpcompare - verify a provisioned disk against the original legacy image.
+
+IDP deliberately does not reproduce a byte-identical disk: partition start
+offsets are re-chosen by the device, the free tail is not written, and the
+table is recreated rather than copied. So equality is asserted semantically:
+
+  1. Partition table: type, disk id, partition count, and per-partition
+     size / type / (GPT: uuid, name). Start offsets are reported as an
+     informational delta, never a failure.
+  2. Content: SHA-256 over each partition's full extent on both sides
+     must match (the sparse round-trip is lossless).
+  3. Filesystem identity: blkid TYPE / LABEL / UUID must match per
+     partition -- these are what distro boot configs reference.
+
+Usage: idpcompare <original.img> <target-blockdev-or-image>
+Needs read access to the target (run under sudo for block devices).
+"""
+
+import hashlib
+import json
+import struct
+import subprocess
+import sys
+
+
+def hash_sparse(path, mask_vfat_dirty=False, limit=None):
+    """SHA-256 of the expanded content of an Android sparse image, decoded
+    on the fly (no temp space). Chunk types: 0xCAC1 raw, 0xCAC2 fill,
+    0xCAC3 don't-care (zeros when freshly provisioned), 0xCAC4 crc32.
+    If limit is set, hash only the first `limit` expanded bytes (used to
+    compare over the original partition extent, ignoring 4096-pad tail)."""
+    h = hashlib.sha256()
+    first_sector_masked = [not mask_vfat_dirty]
+    seen = [0]
+
+    def update(chunk):
+        if limit is not None:
+            if seen[0] >= limit:
+                return
+            if seen[0] + len(chunk) > limit:
+                chunk = chunk[:limit - seen[0]]
+        seen[0] += len(chunk)
+        if not first_sector_masked[0] and len(chunk) > 0x41:
+            chunk = chunk[:0x41] + b"\x00" + chunk[0x42:]
+            first_sector_masked[0] = True
+        h.update(chunk)
+
+    with open(path, "rb") as f:
+        magic, _maj, _min, fhs, chs, blksz, total_blks, total_chunks, _csum = \
+            struct.unpack("<IHHHHIIII", f.read(28))
+        if magic != 0xED26FF3A:
+            raise ValueError(f"{path}: not an Android sparse image")
+        f.seek(fhs)
+        for _ in range(total_chunks):
+            ctype, _, blocks, total_sz = struct.unpack("<HHII", f.read(chs)[:12])
+            data_sz = total_sz - chs
+            if ctype == 0xCAC1:
+                remaining = data_sz
+                while remaining:
+                    chunk = f.read(min(8 * 1024 * 1024, remaining))
+                    update(chunk)
+                    remaining -= len(chunk)
+            elif ctype == 0xCAC2:
+                fill = f.read(4)
+                buf = fill * (2 * 1024 * 1024 // 4)
+                remaining = blocks * blksz
+                while remaining:
+                    n = min(len(buf), remaining)
+                    update(buf[:n])
+                    remaining -= n
+            elif ctype == 0xCAC3:
+                zeros = bytes(2 * 1024 * 1024)
+                remaining = blocks * blksz
+                while remaining:
+                    n = min(len(zeros), remaining)
+                    update(zeros[:n])
+                    remaining -= n
+            else:  # crc32 or unknown: skip payload
+                f.seek(data_sz, 1)
+    return h.hexdigest()
+
+
+def run(cmd):
+    return subprocess.run(cmd, check=True, capture_output=True, text=True)
+
+
+def sfdisk_json(dev):
+    return json.loads(run(["sfdisk", "--json", dev]).stdout)["partitiontable"]
+
+
+def blkid_probe(path, offset, size):
+    """Probe filesystem attrs at an offset within a device/image."""
+    try:
+        res = run(["blkid", "--probe", "-O", str(offset), "-S", str(size),
+                   "-o", "export", path])
+    except subprocess.CalledProcessError:
+        return {}
+    return dict(line.split("=", 1) for line in res.stdout.splitlines()
+                if "=" in line)
+
+
+def hash_extent(path, offset, length, mask_vfat_dirty=False):
+    """SHA-256 over an extent. With mask_vfat_dirty, byte 0x41 of the first
+    sector (the FAT NT dirty flag) is zeroed before hashing on both sides:
+    reading a provisioned card back through the usbboot mass-storage-gadget
+    rw-mounts the boot vfat and sets this flag, so it is an expected delta
+    of that verification channel, not of provisioning."""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        f.seek(offset)
+        remaining = length
+        first = True
+        while remaining:
+            chunk = f.read(min(8 * 1024 * 1024, remaining))
+            if not chunk:
+                raise IOError(f"short read on {path} at {offset + length - remaining}")
+            if first and mask_vfat_dirty and len(chunk) > 0x41:
+                chunk = chunk[:0x41] + b"\x00" + chunk[0x42:]
+            first = False
+            h.update(chunk)
+            remaining -= len(chunk)
+    return h.hexdigest()
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    artefact = None
+    for a in sys.argv[1:]:
+        if a.startswith("--artefact="):
+            artefact = a.split("=", 1)[1]
+    if len(args) != 2:
+        sys.exit(__doc__ + "\nOptions: --artefact=<dir>  verify content "
+                 "against the IDP artefact's sparse images (use when the "
+                 "converter intentionally modified content, e.g. injected "
+                 "tryboot.txt); table/identity still checked vs original.")
+    orig, target = args
+
+    opt = sfdisk_json(orig)
+    tpt = sfdisk_json(target)
+    osec = opt.get("sectorsize", 512)
+    tsec = tpt.get("sectorsize", 512)
+
+    failures = []
+    infos = []
+
+    def check(name, a, b):
+        if a == b:
+            print(f"  OK    {name}: {a}")
+        else:
+            print(f"  FAIL  {name}: original={a} target={b}")
+            failures.append(name)
+
+    print("== Partition table ==")
+    check("table type", opt["label"], tpt["label"])
+    check("disk id", opt["id"].lower(), tpt["id"].lower())
+    check("sector size", osec, tsec)
+
+    oparts = sorted(opt["partitions"], key=lambda p: p["start"])
+    tparts = sorted(tpt["partitions"], key=lambda p: p["start"])
+    check("partition count", len(oparts), len(tparts))
+    if len(oparts) != len(tparts):
+        sys.exit(1)
+
+    # Alignment grain used on-device (from the artefact's palign, default 4M).
+    palign = 4 * 1024 * 1024
+    if artefact:
+        try:
+            doc = json.load(open(f"{artefact}/image.json"))
+            pa = doc["attributes"]["image-palign-bytes"]
+            palign = int(pa) if str(pa).isdigit() else \
+                {"M": 1 << 20, "K": 1 << 10}.get(str(pa)[-1].upper(), 1) * \
+                int(str(pa)[:-1]) if str(pa)[-1].upper() in "MK" else 4 << 20
+        except Exception:
+            pass
+
+    for i, (op, tp) in enumerate(zip(oparts, tparts), start=1):
+        print(f"== Partition {i} ==")
+        osz, tsz = op["size"] * osec, tp["size"] * tsec
+        # The device rounds each partition up to the alignment grain, so a
+        # target larger than the original by < grain is expected padding,
+        # not a mismatch. Truncation (target < original) is a real failure.
+        if tsz == osz:
+            print(f"  OK    p{i} size (bytes): {osz}")
+        elif osz < tsz <= osz + palign:
+            infos.append(f"p{i} size {osz} -> {tsz} (device aligned up by "
+                         f"{tsz - osz}B, < {palign}B grain — expected)")
+            print(f"  OK    p{i} size: {osz} -> {tsz} (alignment pad)")
+        else:
+            check(f"p{i} size (bytes)", osz, tsz)
+        check(f"p{i} type", str(op["type"]).lower(), str(tp["type"]).lower())
+        if opt["label"] == "gpt":
+            check(f"p{i} partuuid", op.get("uuid", "").lower(),
+                  tp.get("uuid", "").lower())
+            check(f"p{i} gpt name", op.get("name", ""), tp.get("name", ""))
+        if op["start"] != tp["start"]:
+            infos.append(f"p{i} start moved: {op['start']} -> {tp['start']} "
+                         f"sectors (expected: device re-chooses offsets)")
+        # Known rpi-fastbootd gap: the MBR boot flag is never applied on
+        # device. Pi firmware ignores it, so report rather than fail.
+        if bool(op.get("bootable")) != bool(tp.get("bootable")):
+            infos.append(f"p{i} bootable flag: original="
+                         f"{bool(op.get('bootable'))} target="
+                         f"{bool(tp.get('bootable'))} (known gap; benign on Pi)")
+
+        ob = blkid_probe(orig, op["start"] * osec, op["size"] * osec)
+        tb = blkid_probe(target, tp["start"] * tsec, tp["size"] * tsec)
+        for attr in ("TYPE", "LABEL", "UUID"):
+            if ob.get(attr) or tb.get(attr):
+                check(f"p{i} fs {attr}", ob.get(attr), tb.get(attr))
+
+        # Content is compared over the ORIGINAL partition's data extent — the
+        # filesystem only occupies that many bytes; any alignment padding
+        # beyond it is outside the fs and not meaningful to compare.
+        if tsz >= osz:
+            is_vfat = ob.get("TYPE") == "vfat" or tb.get("TYPE") == "vfat"
+            if artefact:
+                oh = hash_sparse(f"{artefact}/p{i}.sparse",
+                                 mask_vfat_dirty=is_vfat, limit=osz)
+                infos.append(f"p{i} content compared against artefact sparse "
+                             "(converter may intentionally differ from "
+                             "original, e.g. injected tryboot.txt)")
+            else:
+                oh = hash_extent(orig, op["start"] * osec, osz,
+                                 mask_vfat_dirty=is_vfat)
+            th = hash_extent(target, tp["start"] * tsec, osz,
+                             mask_vfat_dirty=is_vfat)
+            check(f"p{i} content sha256", oh[:16] + "…", th[:16] + "…")
+            if is_vfat:
+                infos.append(f"p{i}: vfat NT dirty flag (byte 0x41) masked in "
+                             "hash — set by mass-storage-gadget readback, "
+                             "not by provisioning")
+
+    if infos:
+        print("== Expected deltas (informational) ==")
+        for m in infos:
+            print(f"  INFO  {m}")
+
+    if failures:
+        print(f"\nRESULT: FAIL ({len(failures)} mismatches: {', '.join(failures)})")
+        sys.exit(1)
+    print("\nRESULT: PASS — provisioned target is semantically identical")
+
+
+if __name__ == "__main__":
+    main()

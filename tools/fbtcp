@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""fbtcp - minimal fastboot-over-TCP client that drives the complete IDP
+provisioning dialogue over a SINGLE connection.
+
+Why this exists: rpi-fastbootd's TCP-only mode constructs a fresh
+FastbootDevice per TCP connection, so staged data and IDP state do not
+survive between separate `fastboot` CLI invocations (each invocation is
+its own connection). On USB the daemon-side device object persists across
+CLI invocations, which is what the production flow relies on. Holding one
+connection reproduces the USB behaviour faithfully.
+
+Protocol: handshake "FB01" both ways, then every message is prefixed with
+an 8-byte big-endian length (AOSP fastboot TCP protocol v1).
+
+Usage: fbtcp provision <idp-artefact-dir> [host] [port]
+"""
+
+import os
+import socket
+import struct
+import sys
+
+
+class FastbootTCP:
+    def __init__(self, host="127.0.0.1", port=5554):
+        self.sock = socket.create_connection((host, port), timeout=60)
+        self.sock.sendall(b"FB01")
+        resp = self._recvall(4)
+        if resp[:2] != b"FB":
+            raise RuntimeError(f"bad handshake: {resp!r}")
+
+    def _recvall(self, n):
+        buf = b""
+        while len(buf) < n:
+            chunk = self.sock.recv(n - len(buf))
+            if not chunk:
+                raise ConnectionError("connection closed")
+            buf += chunk
+        return buf
+
+    def _send_frame(self, data):
+        self.sock.sendall(struct.pack(">Q", len(data)) + data)
+
+    def _recv_frame(self):
+        length = struct.unpack(">Q", self._recvall(8))[0]
+        return self._recvall(length)
+
+    def command(self, cmd, quiet=False):
+        """Send a command; collect INFO lines until OKAY/FAIL/DATA."""
+        self._send_frame(cmd.encode())
+        infos = []
+        while True:
+            resp = self._recv_frame().decode(errors="replace")
+            status, payload = resp[:4], resp[4:]
+            if status == "INFO":
+                infos.append(payload)
+                if not quiet:
+                    print(f"      (info) {payload}")
+            elif status == "OKAY":
+                return infos, payload
+            elif status == "DATA":
+                return infos, int(payload, 16)
+            elif status == "FAIL":
+                raise RuntimeError(f"{cmd!r} failed: {payload}")
+            else:
+                raise RuntimeError(f"unexpected response: {resp!r}")
+
+    def download(self, data):
+        infos, size = self.command(f"download:{len(data):08x}", quiet=True)
+        if size != len(data):
+            raise RuntimeError(f"device DATA size {size} != {len(data)}")
+        self._send_frame(data)
+        # OKAY after the data phase
+        resp = self._recv_frame().decode(errors="replace")
+        while resp.startswith("INFO"):
+            resp = self._recv_frame().decode(errors="replace")
+        if not resp.startswith("OKAY"):
+            raise RuntimeError(f"download not acknowledged: {resp!r}")
+
+    def getvar(self, name):
+        _, payload = self.command(f"getvar:{name}", quiet=True)
+        return payload
+
+    def flash(self, partition, path):
+        with open(path, "rb") as f:
+            data = f.read()
+        maxdl = int(self.getvar("max-download-size"), 0)
+        if len(data) > maxdl:
+            raise RuntimeError(
+                f"{path} ({len(data)}) exceeds max-download-size ({maxdl}); "
+                "sparse re-chunking not implemented in fbtcp")
+        self.download(data)
+        self.command(f"flash:{partition}", quiet=True)
+
+
+def provision(artefact, host="127.0.0.1", port=5554):
+    fb = FastbootTCP(host, port)
+    json_path = os.path.join(artefact, "image.json")
+
+    print(f"   max-download-size: {fb.getvar('max-download-size')}")
+
+    print("   stage image.json")
+    with open(json_path, "rb") as f:
+        fb.download(f.read())
+
+    print("   oem idpinit")
+    fb.command("oem idpinit")
+
+    print("   oem idpwrite")
+    fb.command("oem idpwrite")
+
+    flashed = 0
+    while True:
+        infos, _ = fb.command("oem idpgetblk", quiet=True)
+        if not infos:
+            break
+        for pair in infos:
+            blkdev, simg = pair.split(":", 1)
+            src = os.path.join(artefact, simg)
+            sz = os.path.getsize(src)
+            print(f"   flash {blkdev} <- {simg} ({sz} bytes sparse)")
+            fb.flash(blkdev, src)
+            flashed += 1
+
+    print("   oem idpdone")
+    fb.command("oem idpdone")
+    print(f"   provisioned {flashed} partition(s)")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3 or sys.argv[1] != "provision":
+        sys.exit(__doc__)
+    provision(sys.argv[2], *(sys.argv[3:5]))

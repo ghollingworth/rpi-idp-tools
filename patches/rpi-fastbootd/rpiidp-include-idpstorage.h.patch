@@ -1,0 +1,49 @@
+diff --git a/rpiidp/include/idpstorage.h b/rpiidp/include/idpstorage.h
+index ef1cd33..9b8b9bf 100644
+--- a/rpiidp/include/idpstorage.h
++++ b/rpiidp/include/idpstorage.h
+@@ -1,6 +1,7 @@
+ #ifndef IDP_STORAGE_H
+ #define IDP_STORAGE_H
+ 
++#include <cstdlib>
+ #include <string_view>
+ #include <filesystem>
+ 
+@@ -36,18 +37,24 @@ struct IDPstorage {
+    std::string BlockDev(std::optional<unsigned int> partnum = std::nullopt) const {
+       bool valid = true;
+       std::string base;
+-      switch (type) {
+-         case storage_type::SD:
+-         case storage_type::EMMC:
+-            base = "/dev/mmcblk0";
+-            break;
+-         case storage_type::NVME:
+-            base = "/dev/nvme0n1";
+-            break;
+-         default:
+-            base = "";
+-            valid = false;
+-            break;
++      // Simulation/test override: target an explicit block device (e.g. a
++      // loop device) instead of the fixed path implied by the storage type.
++      if (const char* ovr = std::getenv("RPIIDP_BLOCKDEV_OVERRIDE"); ovr && *ovr) {
++         base = ovr;
++      } else {
++         switch (type) {
++            case storage_type::SD:
++            case storage_type::EMMC:
++               base = "/dev/mmcblk0";
++               break;
++            case storage_type::NVME:
++               base = "/dev/nvme0n1";
++               break;
++            default:
++               base = "";
++               valid = false;
++               break;
++         }
+       }
+       if (valid && partnum && *partnum >= 1)
+          base += "p" + std::to_string(*partnum);

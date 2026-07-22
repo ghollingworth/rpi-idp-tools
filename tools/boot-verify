@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""boot-verify - watch a provisioned image boot over the Pi 5 debug UART and
+classify how far it got.
+
+Reads a UART capture log (produced by `cat /dev/ttyACM0 >> log` running during
+a tryboot) starting from a byte offset, and reports the furthest boot stage
+reached plus a pass/fail verdict. Stage markers are ordered; "came up" is the
+success line. Distro-specific "came up" markers are unioned so one classifier
+works across families.
+
+Usage: boot-verify <uart-log> <start-offset-bytes> [--distro rpi|libreelec|android|generic]
+"""
+import re
+import sys
+
+# Ordered boot stages, earliest first. Each: (stage, regex).
+STAGES = [
+    ("firmware",  r"RPi: (BOOTLOADER|BOOTSYS)|Boot mode:"),
+    ("kernel-load", r"Loading .*kernel|Read kernel"),
+    ("atf",       r"BL31:"),
+    ("kernel",    r"Linux version \d"),
+    ("initramfs", r"Run /init as init process|Unpacking initramfs|initramfs"),
+    ("rootfs",    r"EXT4-fs .*mounted filesystem|mounted filesystem .* (ro|r/w)|VFS: Mounted root|SQUASHFS|erofs"),
+    ("init",      r"systemd\[1\]|Welcome to|Starting .*init|OpenRC|busybox init|rc\.sysinit"),
+    ("services",  r"Reached target|Started .*getty|Startup finished|Entering runlevel"),
+]
+
+# "Came up" — booted far enough to be a live system. Unioned across distros
+# (per the per-distro serial console reference).
+CAME_UP = [
+    r"\blogin:",                         # any getty login prompt (RPi OS/Ubuntu/Yocto)
+    r"raspberrypi login:|ubuntu login:",
+    r"Reached target .*(Multi-User|Graphical|Login)",
+    r"Started .*Serial Getty|serial-getty@ttyAMA10",  # systemd getty on the probe
+    r"Startup finished in",              # systemd finished boot
+    r"console-conf|Configure the network|Ubuntu Core",  # Ubuntu Core first-boot wizard
+    r"Welcome to LibreELEC|LibreELEC:.*Started|Starting Kodi",  # LibreELEC (no getty)
+    r"do not reboot or turn off your LibreELEC",  # LibreELEC first-boot resize (its userspace is live)
+    r"sys\.boot_completed=1|init: init first stage started|Android system",  # Android init
+    r"adbd",
+    r"Please press Enter to activate this console",  # busybox
+    r"OpenRC .* is starting",            # Alpine/OpenRC
+]
+
+# Failure signatures (boot broke).
+FAILURES = [
+    r"Kernel panic",
+    r"ALERT!.*does not exist.*Dropping to a shell",
+    r"Gave up waiting for root",
+    r"Failed to open partition",
+    r"Emergency mode|emergency\.target",
+    r"Undervoltage detected",            # not fatal but flagged
+]
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) < 2:
+        sys.exit(__doc__)
+    logpath, offset = args[0], int(args[1])
+    with open(logpath, "rb") as f:
+        f.seek(offset)
+        text = f.read().decode("ascii", errors="replace")
+
+    reached = None
+    reached_idx = -1
+    for i, (stage, rx) in enumerate(STAGES):
+        if re.search(rx, text):
+            reached = stage
+            reached_idx = i
+
+    came_up = any(re.search(rx, text) for rx in CAME_UP)
+    fails = [rx for rx in FAILURES if re.search(rx, text)]
+    undervolt = any("Undervoltage" in rx and re.search(rx, text) for rx in FAILURES)
+    hard_fail = [rx for rx in fails if "Undervoltage" not in rx]
+
+    print(f"bytes captured : {len(text)}")
+    print(f"furthest stage : {reached or 'NONE (no serial output)'}")
+    print(f"came up        : {'YES' if came_up else 'no'}")
+    if undervolt:
+        print("power warning  : Undervoltage detected on UART")
+    if hard_fail:
+        print(f"failure signs  : {', '.join(hard_fail)}")
+
+    # A came-up marker is definitive: the system reached a live console, even
+    # if earlier stages logged a transient/recovered failure (note them). A
+    # kernel panic is terminal and cannot be followed by came-up in one boot.
+    terminal = [rx for rx in hard_fail if "panic" in rx]
+    if came_up and not terminal:
+        if hard_fail:
+            print(f"note           : transient issues before came-up: "
+                  f"{', '.join(hard_fail)}")
+        print("VERDICT: CAME_UP")
+        sys.exit(0)
+    elif hard_fail:
+        print(f"VERDICT: FAILED (stopped at {reached})")
+        sys.exit(1)
+    else:
+        print(f"VERDICT: INCONCLUSIVE (reached {reached}, no came-up marker, "
+              "no failure — may need longer capture)")
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()

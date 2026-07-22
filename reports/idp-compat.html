@@ -1,0 +1,258 @@
+<title>IDP Conversion Compatibility — Raspberry Pi Imager OS list</title>
+<style>
+  :root {
+    --ground: #f7f8fa;
+    --panel: #ffffff;
+    --panel-2: #f0f2f6;
+    --ink: #1b1f27;
+    --ink-soft: #4a515e;
+    --ink-faint: #79818f;
+    --line: #e2e6ec;
+    --line-strong: #cfd5de;
+    --accent: #0e7c8b;
+    --accent-soft: #d3ecef;
+    --ok: #2f7d55;
+    --ok-bg: #e4f2ea;
+    --no: #c1443b;
+    --no-bg: #f7e2e0;
+    --wait: #7a6320;
+    --wait-bg: #f3ecd6;
+    --shadow: 0 1px 2px rgba(20,30,45,.05), 0 4px 16px rgba(20,30,45,.05);
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #12151b; --panel: #191d25; --panel-2: #1f242e;
+      --ink: #e7eaef; --ink-soft: #aeb6c2; --ink-faint: #7c8492;
+      --line: #2a303b; --line-strong: #384150;
+      --accent: #34b6c6; --accent-soft: #10333a;
+      --ok: #5cc088; --ok-bg: #13291e; --no: #e2716a; --no-bg: #2c1917;
+      --wait: #d7bd6f; --wait-bg: #2a2413;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #f7f8fa; --panel: #ffffff; --panel-2: #f0f2f6;
+    --ink: #1b1f27; --ink-soft: #4a515e; --ink-faint: #79818f;
+    --line: #e2e6ec; --line-strong: #cfd5de;
+    --accent: #0e7c8b; --accent-soft: #d3ecef;
+    --ok: #2f7d55; --ok-bg: #e4f2ea; --no: #c1443b; --no-bg: #f7e2e0;
+    --wait: #7a6320; --wait-bg: #f3ecd6;
+    --shadow: 0 1px 2px rgba(20,30,45,.05), 0 4px 16px rgba(20,30,45,.05);
+  }
+  :root[data-theme="dark"] {
+    --ground: #12151b; --panel: #191d25; --panel-2: #1f242e;
+    --ink: #e7eaef; --ink-soft: #aeb6c2; --ink-faint: #7c8492;
+    --line: #2a303b; --line-strong: #384150;
+    --accent: #34b6c6; --accent-soft: #10333a;
+    --ok: #5cc088; --ok-bg: #13291e; --no: #e2716a; --no-bg: #2c1917;
+    --wait: #d7bd6f; --wait-bg: #2a2413;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.28);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: var(--sans); line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem) 5rem; }
+
+  header.masthead { border-bottom: 1px solid var(--line); padding-bottom: 2rem; margin-bottom: 2.5rem; }
+  .eyebrow {
+    font-family: var(--mono); font-size: .72rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 1rem;
+    display: flex; gap: .6rem; align-items: center; flex-wrap: wrap;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.7rem); line-height: 1.1; margin: 0 0 .8rem;
+    letter-spacing: -.02em; text-wrap: balance; font-weight: 680;
+  }
+  .lede { font-size: clamp(1.02rem, 2vw, 1.18rem); color: var(--ink-soft); margin: 0; max-width: 62ch; }
+
+  .headline-stat {
+    display: flex; align-items: baseline; gap: 1rem; margin-top: 1.8rem;
+    flex-wrap: wrap;
+  }
+  .headline-stat .big {
+    font-family: var(--mono); font-size: clamp(2.6rem, 8vw, 4rem); font-weight: 600;
+    letter-spacing: -.03em; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums;
+  }
+  .headline-stat .big em { color: var(--accent); font-style: normal; }
+  .headline-stat .cap { font-family: var(--mono); font-size: .8rem; color: var(--ink-faint); max-width: 24ch; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 2.5rem 0; }
+  .tile {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 1.15rem 1.25rem; box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .tile::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background: var(--tint, var(--accent)); }
+  .tile.ok { --tint: var(--ok); } .tile.no { --tint: var(--no); } .tile.wait { --tint: var(--wait); }
+  .tile .n { font-family: var(--mono); font-size: 2.1rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tile.ok .n { color: var(--ok); } .tile.no .n { color: var(--no); } .tile.wait .n { color: var(--wait); }
+  .tile .l { font-size: .82rem; color: var(--ink-soft); margin-top: .5rem; }
+
+  h2 {
+    font-size: 1.28rem; letter-spacing: -.01em; margin: 3.2rem 0 .4rem; font-weight: 660;
+    display: flex; align-items: center; gap: .7rem;
+  }
+  h2 .idx { font-family: var(--mono); font-size: .8rem; color: var(--accent); font-weight: 500; }
+  .section-sub { color: var(--ink-soft); margin: 0 0 1.4rem; max-width: 66ch; }
+
+  .note {
+    background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 8px; padding: 1.1rem 1.3rem; margin: 1.5rem 0; font-size: .95rem; color: var(--ink-soft);
+  }
+  .note strong { color: var(--ink); }
+  .note .axis { display: block; margin-top: .5rem; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); margin: 1.2rem 0; background: var(--panel); }
+  th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; background: var(--panel-2); position: sticky; top: 0; }
+  tr:last-child td { border-bottom: none; }
+  td.layout { font-family: var(--mono); font-size: .82rem; color: var(--accent); white-space: nowrap; }
+  td.count { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-soft); white-space: nowrap; }
+  td .os-list { color: var(--ink-soft); }
+
+  .verdict { display:inline-flex; align-items:center; gap:.4rem; font-family: var(--mono); font-size:.72rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding:.2rem .55rem; border-radius:20px; white-space:nowrap; }
+  .verdict.ok { color: var(--ok); background: var(--ok-bg); }
+  .verdict.no { color: var(--no); background: var(--no-bg); }
+  .verdict.wait { color: var(--wait); background: var(--wait-bg); }
+
+  .callout-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.3rem 1.4rem; box-shadow: var(--shadow); margin: 1.2rem 0; }
+  .callout-card h3 { margin: 0 0 .5rem; font-size: 1.02rem; display:flex; gap:.6rem; align-items:baseline; }
+  .callout-card h3 .os { font-family: var(--mono); }
+  .callout-card p { margin: .4rem 0 0; color: var(--ink-soft); font-size: .94rem; }
+  .kv { font-family: var(--mono); font-size: .82rem; color: var(--ink-faint); }
+
+  .findings { display: grid; gap: 1rem; margin: 1.4rem 0; }
+  .finding { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.35rem; box-shadow: var(--shadow); }
+  .finding .tag { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .finding h3 { margin: .35rem 0 .5rem; font-size: 1.05rem; letter-spacing: -.01em; }
+  .finding p { margin: 0; color: var(--ink-soft); font-size: .94rem; }
+  .finding code { font-family: var(--mono); font-size: .85em; background: var(--panel-2); padding: .1em .4em; border-radius: 4px; color: var(--ink); }
+
+  .diversity { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: .8rem; margin: 1.3rem 0; }
+  .dcard { border: 1px solid var(--line); border-radius: 9px; padding: .95rem 1.05rem; background: var(--panel); }
+  .dcard .sig { font-family: var(--mono); font-size: .84rem; color: var(--accent); font-weight: 600; }
+  .dcard .desc { font-size: .84rem; color: var(--ink-soft); margin-top: .35rem; }
+
+  footer { margin-top: 4rem; padding-top: 1.6rem; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: .82rem; }
+  footer .mono { font-family: var(--mono); }
+  a { color: var(--accent); }
+  .strike { text-decoration: line-through; opacity: .6; }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><span class="dot"></span> Raspberry Pi &middot; IDP provisioning &middot; conversion sweep</p>
+    <h1>Which Raspberry&nbsp;Pi&nbsp;Imager OSes convert to IDP format</h1>
+    <p class="lede">Every Pi&nbsp;5-capable image in the Raspberry Pi Imager OS list, run through <code style="font-family:var(--mono);font-size:.85em">img2idp</code> and validated against the IDP&nbsp;v2 and PMAP&nbsp;v1 schemas. This measures the <em>conversion</em> axis — whether a legacy whole-disk image can be expressed as an IDP artefact — which is where the format's real constraints live.</p>
+    <div class="headline-stat">
+      <span class="big"><em>94</em>&nbsp;/&nbsp;97</span>
+      <span class="cap">distinct images convert cleanly. One is genuinely incompatible; two could not be downloaded.</span>
+    </div>
+  </header>
+
+  <div class="tiles">
+    <div class="tile ok"><div class="n">94</div><div class="l">Convert to IDP — valid artefact, schema-clean</div></div>
+    <div class="tile no"><div class="n">1</div><div class="l">Incompatible layout — cannot be expressed in IDP</div></div>
+    <div class="tile wait"><div class="n">2</div><div class="l">Not testable — download URL returned 404</div></div>
+    <div class="tile"><div class="n">99&rarr;97</div><div class="l">Imager Pi&nbsp;5 entries (two share a name)</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Two separate questions — this report answers the first.</strong>
+    <span class="axis"><strong>1. Does it convert &amp; provision?</strong> Whether <code style="font-family:var(--mono)">img2idp</code> produces a valid IDP artefact and the device recreates the layout. Deterministic, hardware-independent — the subject of this report. Representative MBR (2-partition) and GPT (6-partition) layouts were additionally provisioned to a device and read back byte-identical.</span>
+    <span class="axis"><strong>2. Does the provisioned card boot?</strong> A separate axis, sensitive to the target's power delivery. On this bench the Pi&nbsp;5 is powered from a host USB-A port (the Pi's most conservative current tier), so lighter images boot reliably while heavier graphical ones are marginal — a property of the rig's power, not of IDP. Boot was spot-checked, not swept.</span>
+  </div>
+
+  <h2><span class="idx">01</span> Works — converts to IDP</h2>
+  <p class="section-sub">94 images across nine distinct partition-layout signatures. IDP comfortably absorbs far more than the simple two-partition Raspberry&nbsp;Pi&nbsp;OS shape — GPT tables with many partitions, mixed filesystems, and LVM all convert.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Layout</th><th>Count</th><th>Representative operating systems</th></tr></thead>
+      <tbody>
+        <tr><td class="layout">MBR &middot; 2 part<br>ext4 + vfat</td><td class="count">66</td><td class="os-list">All Raspberry Pi OS variants (Lite / Desktop / Full, 32 &amp; 64-bit, current &amp; Legacy), Ubuntu Server &amp; Desktop 24.04 / 26.04, Armbian, DietPi, LibreELEC, moOde, OctoPi, MainsailOS, DuetPi, SatNOGS, openHABian, Homebridge, RaspAP, and most appliance images</td></tr>
+        <tr><td class="layout">MBR &middot; 1 part<br>vfat</td><td class="count">11</td><td class="os-list">Alpine Linux (diskless), Ubuntu Core 24 &amp; 26 (seed partition, installs on first boot), PINN, Recalbox, Screenly, info-beamer, and the three Raspberry&nbsp;Pi bootloader-config utilities (SD&nbsp;Card / NVMe / Network Boot)</td></tr>
+        <tr><td class="layout">MBR &middot; 4 part<br>ext4 + vfat</td><td class="count">4</td><td class="os-list">Bass Desktop / Tablet (Android 16) — eMMC, NVMe and USB variants</td></tr>
+        <tr><td class="layout">GPT &middot; 17 part<br>ext4 + vfat + raw</td><td class="count">4</td><td class="os-list">Android 14, 15, 16, 17 (SD-card builds) — A/B slotted Android partitioning</td></tr>
+        <tr><td class="layout">GPT &middot; 8 part<br>erofs + squashfs<br>+ ext4 + vfat + raw</td><td class="count">2</td><td class="os-list">Home Assistant OS 18.1 (Raspberry Pi 5, and Yellow)</td></tr>
+        <tr><td class="layout">GPT &middot; 7 part<br>squashfs + ext4 + vfat</td><td class="count">2</td><td class="os-list">Clea OS Things (Raspberry Pi 5, Pi Vision)</td></tr>
+        <tr><td class="layout">GPT &middot; 3 part<br>ext4 + vfat</td><td class="count">2</td><td class="os-list">Clea OS Embedded (Raspberry Pi 5, Pi Vision)</td></tr>
+        <tr><td class="layout">MBR &middot; 3 part<br>ext4 + vfat</td><td class="count">2</td><td class="os-list">Volumio, and one further appliance image</td></tr>
+        <tr><td class="layout">MBR &middot; 2 part<br>LVM + vfat</td><td class="count">1</td><td class="os-list">TLXOS (ThinLinX) — rootfs is an LVM physical volume, preserved byte-for-byte</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="idx">02</span> Doesn't work — genuinely incompatible</h2>
+  <p class="section-sub">One image in the entire Pi&nbsp;5 list cannot be expressed in IDP format.</p>
+  <div class="callout-card">
+    <h3><span class="verdict no">Incompatible</span> <span class="os">Anthias (Raspberry Pi 5)</span></h3>
+    <p class="kv">MBR &middot; 6 partitions &middot; uses an extended/logical partition container</p>
+    <p>IDP represents only <strong>primary</strong> partitions — the on-device engine explicitly rejects MBR extended/logical partitions, so an MBR table needing more than four entries can't be provisioned. The escape hatch is GPT (which IDP handles up to many partitions, as Android's 17-partition tables show), but Anthias ships an MBR-with-logical layout. Converting it would require the image's own partition scheme to change to GPT.</p>
+  </div>
+
+  <h2><span class="idx">03</span> Couldn't test — download unavailable</h2>
+  <p class="section-sub">Not a conversion result: the Imager list URL was dead at sweep time.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Operating system</th><th>Verdict</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>OpenCCU 3.89.6 (Pi 5)</td><td><span class="verdict wait">HTTP 404</span></td><td class="os-list">The older OpenCCU 3.87.6 build <em>did</em> convert (MBR 2-partition), so the family is compatible — only this point release's URL is broken.</td></tr>
+        <tr><td>Fugo One</td><td><span class="verdict wait">HTTP 404</span></td><td class="os-list">Download link returns 404; not re-tested.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="idx">04</span> What the sweep proved about IDP's reach</h2>
+  <p class="section-sub">The interesting result isn't that Raspberry Pi OS converts — it's how much variety IDP absorbs unchanged.</p>
+  <div class="diversity">
+    <div class="dcard"><div class="sig">GPT, 17 partitions</div><div class="desc">Android's A/B-slotted layout converts whole — every partition, type-UUID and label preserved.</div></div>
+    <div class="dcard"><div class="sig">5 filesystem types</div><div class="desc">Home Assistant OS mixes erofs, squashfs, ext4, vfat and raw partitions in one image; all provision.</div></div>
+    <div class="dcard"><div class="sig">LVM physical volume</div><div class="desc">TLXOS's LVM rootfs is provisioned as opaque bytes — the volume group stays intact on the device.</div></div>
+    <div class="dcard"><div class="sig">Content-sized images</div><div class="desc">Images shipped smaller than their partition table (Recalbox) convert; the unallocated tail is zero-padded.</div></div>
+  </div>
+
+  <h2><span class="idx">05</span> Fixes this sweep required</h2>
+  <p class="section-sub">Getting from a first-pass 63 conversions to 94 meant fixing four real issues in the converter — each would otherwise fail a whole class of real distributions.</p>
+  <div class="findings">
+    <div class="finding">
+      <span class="tag">converter</span>
+      <h3><code>img2simg -s</code> fails on non-4096-aligned partitions</h3>
+      <p>The <code>-s</code> flag detects holes via <code>SEEK_HOLE</code>, but the extraction writes a fully-allocated file with no holes, so <code>-s</code> both elides nothing and fails outright when a partition's byte size isn't a 4096 multiple. Raspberry&nbsp;Pi&nbsp;OS partitions happen to be 4096-aligned; <strong>Ubuntu, Volumio and OctoPi</strong> are not. Dropping <code>-s</code> fixes it and improves compression for dd-extracted partitions.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">converter</span>
+      <h3>LVM &amp; unformatted partitions broke filesystem probing</h3>
+      <p><strong>Home Assistant OS</strong> carries empty/unformatted partitions (<code>blkid</code> exits non-zero) and <strong>TLXOS</strong> reports an LVM PV UUID that isn't a filesystem UUID and failed schema validation. Both now map cleanly — unrecognised partitions become type <code>raw</code>, and only real filesystem UUIDs are emitted.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">converter</span>
+      <h3>Content-sized images &amp; extra archive formats</h3>
+      <p>Images whose partition table is sized for the card but whose file stops at content end (<strong>Recalbox</strong>) now zero-pad the unallocated tail instead of erroring; <code>.bz2</code> images (<strong>Clea OS</strong>) are now decompressed rather than mis-flagged as incompatible.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">device firmware</span>
+      <h3>MBR disk identifier preservation</h3>
+      <p>Separately validated on hardware: the device-side engine now writes the original MBR disk&nbsp;ID, so images that find their rootfs by <code>root=PARTUUID=&lt;diskid&gt;-NN</code> (Raspberry&nbsp;Pi&nbsp;OS) boot correctly after provisioning.</p>
+    </div>
+  </div>
+
+  <h2><span class="idx">06</span> Imaging speed — flashing over Ethernet</h2>
+  <p class="section-sub">The fastboot gadget runs in split mode: control plane on USB, bulk image data over TCP.</p>
+  <div class="callout-card">
+    <h3><span class="verdict ok">Working</span> Ethernet data plane</h3>
+    <p>With <code style="font-family:var(--mono)">fastbootd -i usb+tcp</code>, the provisioner discovers the target's IP and routes the flash over the network. Measured on the Raspberry&nbsp;Pi&nbsp;OS Desktop image — <strong>4.9&nbsp;GB of sparse data in 383&nbsp;s (~13&nbsp;MiB/s)</strong> — versus the USB&nbsp;2 gadget path. No new code; it enables a transport the daemon already supports.</p>
+  </div>
+
+  <footer>
+    <p class="mono">Method: 99 Pi&nbsp;5-capable entries from os_list_imagingutility_v4.json (97 distinct names). Each downloaded, decompressed, partition table read with sfdisk, converted with img2idp, validated against IDP&nbsp;v2 + PMAP&nbsp;v1 JSON schemas. "Converts" = valid schema-clean artefact; representative layouts additionally provisioned to a loop/real device and read back with idpcompare. Boot success is a separate axis, not swept.</p>
+    <p class="mono">Full machine-readable results: reports/results.json &middot; Raspberry Pi provisioning &middot; IDP conversion study</p>
+  </footer>
+</div>

@@ -1,0 +1,16 @@
+diff --git a/rpiidp/src/parser.cpp b/rpiidp/src/parser.cpp
+index f536290..802ba14 100644
+--- a/rpiidp/src/parser.cpp
++++ b/rpiidp/src/parser.cpp
+@@ -474,7 +474,10 @@ bool IDPparser::parseIGv2(const Json::Value& json, const IDPversion& version, st
+    if (ptable.asString() == "gpt")
+       image_.device_storage.ptable_type = IDPptable_type::GPT;
+ 
+-   if (image_.device_storage.ptable_type == IDPptable_type::GPT) {
++   // Capture the disk identifier for both table types. For DOS/MBR this is
++   // the 0x-prefixed 32-bit disk id, which images referencing their rootfs
++   // via root=PARTUUID=<diskid>-NN depend on being preserved.
++   {
+       const Json::Value& id = json["layout"]["partitiontable"]["id"];
+       if (id.isString() && !id.asString().empty())
+          image_.device_storage.ptable_id = id.asString();

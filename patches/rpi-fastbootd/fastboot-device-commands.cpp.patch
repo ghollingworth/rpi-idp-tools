@@ -1,0 +1,58 @@
+diff --git a/fastboot/device/commands.cpp b/fastboot/device/commands.cpp
+index f0dbe53..c951ee3 100644
+--- a/fastboot/device/commands.cpp
++++ b/fastboot/device/commands.cpp
+@@ -24,7 +24,9 @@
+ #include <sys/mount.h>
+ #include <sys/socket.h>
+ #include <sys/stat.h>
++#include <sys/syscall.h>
+ #include <sys/un.h>
++#include <linux/reboot.h>
+ #include <unistd.h>
+ 
+ #include <algorithm>
+@@ -1809,6 +1811,34 @@ ssize_t bulk_write(int bulk_in, const char *buf, size_t length)
+     }
+ } //namespace anonymous
+ 
++static bool TriggerSystemdReboot(const char* arg);
++
++// oem reboot-tryboot
++//
++// Reboot with the firmware tryboot flag set (LINUX_REBOOT_CMD_RESTART2
++// string "0 tryboot"), so the bootloader applies its [tryboot] config for
++// the next boot only. Intended for provisioning rigs whose EEPROM
++// BOOT_ORDER normally holds the device in rpiboot: this boots the freshly
++// provisioned storage exactly once, and the flag is cleared by that boot
++// or by any cold power cycle.
++//
++// Issues the reboot(2) syscall directly rather than via systemctl:
++// on the pi-gen-micro fastboot gadget, `systemctl reboot <arg>` hangs the
++// device for any argument (observed with both "bootloader" and "0 tryboot")
++// while plain `systemctl reboot` works. The gadget runs from an initramfs
++// with no persistent state, so skipping the orderly shutdown is safe;
++// sync() first so any pending block-device writes land.
++static bool oem_cmd_reboot_tryboot(FastbootDevice* device,
++                                   const std::vector<std::string>& /* args */) {
++    auto result = device->WriteStatus(FastbootResult::OKAY, "Rebooting with tryboot flag");
++    device->CloseDevice();
++    sync();
++    syscall(SYS_reboot, LINUX_REBOOT_MAGIC1, LINUX_REBOOT_MAGIC2,
++            LINUX_REBOOT_CMD_RESTART2, "0 tryboot");
++    PLOG(ERROR) << "reboot(RESTART2, \"0 tryboot\") returned";
++    return false;
++}
++
+ bool OemCmdHandler(FastbootDevice* device, const std::vector<std::string>& args) {
+ 
+     std::string message = {};
+@@ -1869,6 +1899,8 @@ bool OemCmdHandler(FastbootDevice* device, const std::vector<std::string>& args)
+         return oem_cmd_eeprom_verify(device, split_args);
+     } else if (command_name == "eeprom-read") {
+         return oem_cmd_eeprom_read(device, split_args);
++    } else if (command_name == "reboot-tryboot") {
++        return oem_cmd_reboot_tryboot(device, split_args);
+     }
+ 
+     return device->WriteFail("Unknown OEM command.");

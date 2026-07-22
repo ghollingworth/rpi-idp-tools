@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""img2idp - convert a legacy whole-disk image into an IDP artefact directory.
+
+Takes a dd-style .img (MBR or GPT), interrogates it with sfdisk/blkid,
+extracts each partition to a raw image, converts each to Android sparse
+format with img2simg, and emits an image.json IDP document with a
+synthesised flat provisioning map. The output directory can be consumed
+directly by rpi-sb-provisioner's IDP provisioner or flashed manually with
+fastboot.
+
+Metadata that cannot be derived from a disk image (device class, storage
+type, image version) must be supplied as arguments.
+
+Requires: sfdisk, blkid, img2simg. Runs blkid via loop device (needs root
+or CAP_SYS_ADMIN for losetup; falls back to blkid --probe on extracted
+raw images which needs no privileges).
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+
+IDP_VERSION = "2.2.0"
+PMAP_VERSION = "1.4.0"
+
+
+def run(cmd, **kw):
+    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if r.returncode != 0:
+        # Surface the failing tool's own stderr — without this, a
+        # CalledProcessError's str() hides why (e.g. img2simg limits).
+        raise RuntimeError(
+            f"{cmd[0]} failed (exit {r.returncode}): "
+            f"{(r.stderr or r.stdout).strip()[:400]}")
+    return r
+
+
+def sfdisk_json(image):
+    res = run(["sfdisk", "--json", image])
+    return json.loads(res.stdout)["partitiontable"]
+
+
+def blkid_probe(path):
+    """Probe a raw filesystem image for TYPE/LABEL/UUID without privileges.
+    blkid exits 2 when it recognises no filesystem (empty/unformatted/raw
+    data partition); that is not an error here — return no attributes so the
+    partition is treated as type 'raw'."""
+    res = subprocess.run(["blkid", "--probe", "-o", "export", path],
+                         capture_output=True, text=True)
+    if res.returncode != 0:
+        return {}
+    out = {}
+    for line in res.stdout.splitlines():
+        if "=" in line:
+            k, v = line.split("=", 1)
+            out[k] = v
+    return out
+
+
+def extract_partition(image, start_sec, size_sec, sector, outpath):
+    """Copy a partition's extent out of the whole-disk image.
+
+    Some images are sized to their content but carry a partition table
+    sized for the target card, so the last partition extends past EOF.
+    That tail is unallocated, so we zero-pad it to the declared size rather
+    than failing (matching what dd-to-card + first-boot expansion expects).
+    A partition whose START is past EOF is a genuinely truncated image."""
+    img_size = os.path.getsize(image)
+    start = start_sec * sector
+    if start >= img_size:
+        raise IOError(f"partition start {start} is past image EOF {img_size} "
+                      f"(truncated/corrupt image)")
+    with open(image, "rb") as src, open(outpath, "wb") as dst:
+        src.seek(start)
+        remaining = size_sec * sector
+        padded = 0
+        while remaining:
+            chunk = src.read(min(4 * 1024 * 1024, remaining))
+            if not chunk:
+                # Source exhausted mid-partition: zero-fill the rest.
+                dst.truncate(size_sec * sector)
+                padded = remaining
+                break
+            dst.write(chunk)
+            remaining -= len(chunk)
+        if padded:
+            print(f"  note: zero-padded {padded} bytes (partition extends "
+                  f"past image EOF; unallocated tail)", file=sys.stderr)
+
+
+def mbr_type_str(t):
+    """Normalise sfdisk DOS type ('c', '83') to rpiidp's expected '0x..'."""
+    t = t.lower()
+    return t if t.startswith("0x") else "0x" + t
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+            formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("image", help="Path to the whole-disk image")
+    ap.add_argument("-o", "--outdir", required=True,
+                    help="IDP artefact output directory")
+    ap.add_argument("--device-class", required=True,
+                    choices=["zero2w", "pi3", "pi4", "cm4", "pi5", "cm5"],
+                    help="Target device family (not derivable from the image)")
+    ap.add_argument("--storage-type", required=True,
+                    choices=["sd", "emmc", "nvme"],
+                    help="Target storage type (not derivable from the image)")
+    ap.add_argument("--device-variant", default="none")
+    ap.add_argument("--image-version", default="0.0.0")
+    ap.add_argument("--palign", default="4M",
+                    help="Partition alignment for provisioning (multiple of 1M)")
+    ap.add_argument("--expand-last", action="store_true",
+                    help="Mark the last partition expand-to-fit in the PMAP. "
+                         "The filesystem is NOT resized; the target OS (or a "
+                         "future device-side resize-fs) must handle that.")
+    ap.add_argument("--enable-uart", action="store_true",
+                    help="Pin the serial console to the Pi 5 debug connector "
+                         "(console=ttyAMA10,115200) and strip quiet/splash so "
+                         "the provisioned image's boot is visible on the probe. "
+                         "Does NOT set enable_uart (that diverts to GPIO "
+                         "ttyAMA0 on current firmware).")
+    ap.add_argument("--uart-distro", default="generic",
+                    choices=["generic", "libreelec", "android"],
+                    help="Distro-specific serial tweaks: 'libreelec' adds "
+                         "'debugging' (no getty otherwise); 'android' serial "
+                         "is a GPIO root shell, not the debug connector.")
+    ap.add_argument("--no-tryboot-txt", action="store_true",
+                    help="Do not inject tryboot.txt into the boot FAT. By "
+                         "default, if the first vfat partition has config.txt "
+                         "but no tryboot.txt, a copy is injected: a "
+                         "tryboot-flagged boot loads tryboot.txt INSTEAD of "
+                         "config.txt with no fallback, so one-shot tryboot "
+                         "provisioning flows fail without it.")
+    args = ap.parse_args()
+
+    image = args.image
+    pt = sfdisk_json(image)
+
+    sector = pt.get("sectorsize", 512)
+    label = pt["label"]
+    if label not in ("dos", "gpt"):
+        sys.exit(f"Unsupported partition table type: {label}")
+    parts = sorted(pt["partitions"], key=lambda p: p["start"])
+    if label == "dos" and len(parts) > 4:
+        sys.exit("IDP supports MBR primary partitions only (max 4); "
+                 "use GPT for more")
+
+    os.makedirs(args.outdir, exist_ok=True)
+
+    partitionimages = {}
+    pmap_partitions = []
+
+    for i, p in enumerate(parts, start=1):
+        name = f"p{i}"
+        raw = f"{name}.img"
+        sparse = f"{name}.sparse"
+        raw_path = os.path.join(args.outdir, raw)
+
+        print(f"Extracting {name}: start={p['start']} sectors={p['size']}",
+              file=sys.stderr)
+        extract_partition(image, p["start"], p["size"], sector, raw_path)
+
+        probe = blkid_probe(raw_path)
+        fstype = probe.get("TYPE", "raw")
+
+        def fat_has(fname):
+            r = subprocess.run(["mdir", "-i", raw_path, f"::{fname}"],
+                               capture_output=True, text=True)
+            return r.returncode == 0
+
+        def fat_read(fname):
+            with tempfile.NamedTemporaryFile() as tf:
+                run(["mcopy", "-o", "-i", raw_path, f"::{fname}", tf.name])
+                return open(tf.name, encoding="utf-8", errors="replace").read()
+
+        def fat_write(fname, text):
+            with tempfile.NamedTemporaryFile("w", encoding="utf-8") as tf:
+                tf.write(text)
+                tf.flush()
+                run(["mcopy", "-o", "-i", raw_path, tf.name, f"::{fname}"])
+
+        # Enable the serial console on the Pi 5 DEBUG connector so the boot
+        # can be observed. Critical Pi 5 nuance: `serial0` is an alias the
+        # firmware maps to a real device, and on current EEPROM firmware
+        # `enable_uart=1` diverts it to ttyAMA0 (GPIO 14/15) — OFF the debug
+        # connector, which is ttyAMA10. So we do NOT set enable_uart; instead
+        # we pin console=ttyAMA10,115200 explicitly (deterministic regardless
+        # of EEPROM version or what the image shipped), remove any other
+        # serial console= so systemd's getty targets ttyAMA10, and strip
+        # quiet/splash. Done before the tryboot.txt copy so tryboot inherits.
+        # (Non-RPi-firmware init like LibreELEC/Android need extra handling —
+        # see --uart-distro.)
+        if fstype == "vfat" and args.enable_uart and fat_has("cmdline.txt"):
+            cl = fat_read("cmdline.txt").strip()
+            # Drop ALL existing console= (serial and VT) and the
+            # visibility-suppressing tokens. The LAST console= on the cmdline
+            # becomes /dev/console — where the initramfs /init writes — so a
+            # trailing console=tty1 would send initramfs output to the (absent)
+            # HDMI VT. We make ttyAMA10 the sole console so kernel, initramfs
+            # and the systemd getty all land on the debug connector.
+            cl = re.sub(r"console=\S+", "", cl)
+            cl = re.sub(r"\b(quiet|splash|plymouth\.ignore-serial-consoles)\b", "", cl)
+            # NB: the Raspberry Pi OS first-boot 'resize' flag is left intact.
+            # Its initramfs runs `parted resizepart`, which used to regenerate
+            # the MBR disk id (breaking root=PARTUUID and wedging the boot) —
+            # that is now fixed device-side by writing an MBR boot-code stub so
+            # parted preserves the id. The boot check therefore exercises the
+            # real first-boot process (partition + fs resize), like a dd'd card.
+            cl = "console=ttyAMA10,115200 " + cl
+            if args.uart_distro == "libreelec" and "debugging" not in cl:
+                cl = cl + " debugging"   # LibreELEC has no getty; this drops a shell
+            cl = re.sub(r"\s+", " ", cl).strip() + "\n"
+            fat_write("cmdline.txt", cl)
+            print(f"Enabled UART console (sole console=ttyAMA10) in {name}",
+                  file=sys.stderr)
+
+        # Inject tryboot.txt into the first vfat partition carrying config.txt
+        # (Raspberry Pi boot partition) unless one already exists. mtools
+        # operates on the raw image, so no mounts or privileges are needed.
+        if fstype == "vfat" and not args.no_tryboot_txt:
+            if fat_has("config.txt") and not fat_has("tryboot.txt"):
+                with tempfile.NamedTemporaryFile(suffix=".txt") as tf:
+                    run(["mcopy", "-o", "-i", raw_path, "::config.txt", tf.name])
+                    run(["mcopy", "-i", raw_path, tf.name, "::tryboot.txt"])
+                print(f"Injected tryboot.txt into {name} (copy of config.txt)",
+                      file=sys.stderr)
+
+        print(f"Sparsing {name} ({fstype})", file=sys.stderr)
+        # No -s: extract_partition writes a fully-allocated file (real zeros,
+        # no filesystem holes), so the SEEK_HOLE-based -s path finds nothing
+        # and, worse, fails outright on partitions whose byte size is not a
+        # 4096-multiple (e.g. Ubuntu, Volumio — 512-aligned but not 4096).
+        # The default (zero-block-detecting) path both compresses dd-extracted
+        # partitions correctly and handles any 512-aligned size, padding the
+        # final short block up to 4096 with zeros — absorbed by the on-device
+        # partition's alignment padding.
+        run(["img2simg", raw_path, os.path.join(args.outdir, sparse)])
+
+        entry = {
+            "name": name,
+            "in-partition-table": "true",
+            "size": p["size"] * sector,
+            "image": raw,
+            "simage": sparse,
+            "type": fstype,
+        }
+        if label == "dos":
+            entry["partition-type"] = mbr_type_str(p["type"])
+            if p.get("bootable"):
+                entry["bootable"] = "true"
+        else:
+            entry["partition-type-uuid"] = p["type"]
+            if p.get("uuid"):
+                entry["partition-uuid"] = p["uuid"]
+            if p.get("name"):
+                entry["partition-label"] = p["name"]
+        if probe.get("LABEL"):
+            entry["fs_label"] = probe["LABEL"]
+        # Only emit fs_uuid for a real filesystem UUID: a standard UUID or a
+        # vfat 4-byte volume ID. blkid also reports LVM PV UUIDs, bcache
+        # UUIDs etc. in the UUID field, which are not filesystem UUIDs and
+        # do not match the IDP schema. The partition bytes (incl. that
+        # metadata) are preserved regardless; we just don't mislabel it.
+        u = probe.get("UUID", "")
+        if re.fullmatch(r"[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}", u) \
+           or re.fullmatch(r"[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}", u):
+            entry["fs_uuid"] = u
+        elif u:
+            print(f"  note: {name} UUID '{u}' is not a filesystem UUID "
+                  f"({fstype}); omitting fs_uuid", file=sys.stderr)
+
+        partitionimages[name] = entry
+
+        ref = {"image": name,
+               "comment": f"partition {i} ({fstype}"
+                          f"{', ' + probe['LABEL'] if probe.get('LABEL') else ''})"}
+        if args.expand_last and i == len(parts):
+            ref["expand-to-fit"] = True
+        pmap_partitions.append(ref)
+
+    doc = {
+        "IGversion": IDP_VERSION,
+        "IGmeta": {
+            "IGconf_device_class": args.device_class,
+            "IGconf_device_variant": args.device_variant,
+            "IGconf_device_storage_type": args.storage_type,
+            "IGconf_device_sector_size": sector,
+            "IGconf_image_version": args.image_version,
+        },
+        "attributes": {
+            "image-name": os.path.basename(image),
+            "image-size": os.stat(image).st_size,
+            "image-palign-bytes": args.palign,
+        },
+        "layout": {
+            "partitiontable": {
+                "label": label,
+                "id": pt["id"],
+            },
+            "partitionimages": partitionimages,
+            "provisionmap": [
+                {"attributes": {"PMAPversion": PMAP_VERSION,
+                                "system_type": "flat"}},
+                {"partitions": pmap_partitions},
+            ],
+        },
+    }
+
+    json_path = os.path.join(args.outdir, "image.json")
+    with open(json_path, "w") as f:
+        json.dump(doc, f, indent=4)
+        f.write("\n")
+
+    # Raw extracts are not needed in the artefact (fastboot flows use the
+    # sparse files); keep them out of the shipped directory.
+    for i in range(1, len(parts) + 1):
+        os.unlink(os.path.join(args.outdir, f"p{i}.img"))
+
+    print(f"IDP artefact written to {args.outdir}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,1726 @@
+{
+  "LibreELEC (RPi5)": {
+    "name": "LibreELEC (RPi5)",
+    "url": "https://releases.libreelec.tv/LibreELEC-RPi5.aarch64-12.2.1.img.gz",
+    "dl_size": 163666030,
+    "extract_size": 575668224,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Raspberry Pi OS (64-bit)": {
+    "name": "Raspberry Pi OS (64-bit)",
+    "url": "https://downloads.raspberrypi.com/raspios_arm64/images/raspios_arm64-2026-06-19/2026-06-18-raspios-trixie-arm64.img.xz",
+    "dl_size": 1344722248,
+    "extract_size": 6492782592,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Raspberry Pi OS (32-bit)": {
+    "name": "Raspberry Pi OS (32-bit)",
+    "url": "https://downloads.raspberrypi.com/raspios_armhf/images/raspios_armhf-2026-06-19/2026-06-18-raspios-trixie-armhf.img.xz",
+    "dl_size": 1295199860,
+    "extract_size": 5721030656,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Raspberry Pi OS (Legacy, 32-bit)": {
+    "name": "Raspberry Pi OS (Legacy, 32-bit)",
+    "url": "https://downloads.raspberrypi.com/raspios_oldstable_armhf/images/raspios_oldstable_armhf-2026-06-19/2026-06-18-raspios-bookworm-armhf.img.xz",
+    "dl_size": 1248706776,
+    "extract_size": 5469372416,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Raspberry Pi OS Lite (64-bit)": {
+    "name": "Raspberry Pi OS Lite (64-bit)",
+    "url": "https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-06-19/2026-06-18-raspios-trixie-arm64-lite.img.xz",
+    "dl_size": 524875608,
+    "extract_size": 2977955840,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Raspberry Pi OS Lite (32-bit)": {
+    "name": "Raspberry Pi OS Lite (32-bit)",
+    "url": "https://downloads.raspberrypi.com/raspios_lite_armhf/images/raspios_lite_armhf-2026-06-19/2026-06-18-raspios-trixie-armhf-lite.img.xz",
+    "dl_size": 549086704,
+    "extract_size": 2675965952,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Raspberry Pi OS (Legacy, 32-bit) Lite": {
+    "name": "Raspberry Pi OS (Legacy, 32-bit) Lite",
+    "url": "https://downloads.raspberrypi.com/raspios_oldstable_lite_armhf/images/raspios_oldstable_lite_armhf-2026-06-19/2026-06-18-raspios-bookworm-armhf-lite.img.xz",
+    "dl_size": 520636812,
+    "extract_size": 2499805184,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Raspberry Pi OS (Legacy, 64-bit)": {
+    "name": "Raspberry Pi OS (Legacy, 64-bit)",
+    "url": "https://downloads.raspberrypi.com/raspios_oldstable_arm64/images/raspios_oldstable_arm64-2026-06-19/2026-06-18-raspios-bookworm-arm64.img.xz",
+    "dl_size": 1224035520,
+    "extract_size": 6182404096,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Raspberry Pi OS (Legacy, 64-bit) Lite": {
+    "name": "Raspberry Pi OS (Legacy, 64-bit) Lite",
+    "url": "https://downloads.raspberrypi.com/raspios_oldstable_lite_arm64/images/raspios_oldstable_lite_arm64-2026-06-19/2026-06-18-raspios-bookworm-arm64-lite.img.xz",
+    "dl_size": 443179684,
+    "extract_size": 2709520384,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Ubuntu Server 26.04 (64-bit)": {
+    "name": "Ubuntu Server 26.04 (64-bit)",
+    "url": "http://cdimage.ubuntu.com/releases/resolute/release/ubuntu-26.04-preinstalled-server-arm64+raspi.img.xz",
+    "dl_size": 1509023176,
+    "extract_size": 4868059648,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Ubuntu Core 26 (64-bit)": {
+    "name": "Ubuntu Core 26 (64-bit)",
+    "url": "http://cdimage.ubuntu.com/ubuntu-core/26/stable/current/ubuntu-core-26-arm64+raspi.img.xz",
+    "dl_size": 414236656,
+    "extract_size": 3652190720,
+    "table": {
+      "table": "dos",
+      "nparts": 1,
+      "extended": false
+    },
+    "fs_types": [
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 1p, fs=['vfat']"
+  },
+  "Ubuntu Core 24 (64-bit)": {
+    "name": "Ubuntu Core 24 (64-bit)",
+    "url": "http://cdimage.ubuntu.com/ubuntu-core/24/stable/current/ubuntu-core-24-arm64+raspi.img.xz",
+    "dl_size": 329440124,
+    "extract_size": 3670016000,
+    "table": {
+      "table": "dos",
+      "nparts": 1,
+      "extended": false
+    },
+    "fs_types": [
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 1p, fs=['vfat']"
+  },
+  "Alpine Linux 3.24.1 (64bit)": {
+    "name": "Alpine Linux 3.24.1 (64bit)",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/aarch64/alpine-rpi-3.24.1-aarch64.img.gz",
+    "dl_size": 87088747,
+    "extract_size": 136314880,
+    "table": {
+      "table": "dos",
+      "nparts": 1,
+      "extended": false
+    },
+    "fs_types": [
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 1p, fs=['vfat']"
+  },
+  "Armbian Resolute Gnome Desktop 26.5.1": {
+    "name": "Armbian Resolute Gnome Desktop 26.5.1",
+    "url": "https://dl.armbian.com/rpi4b/archive/Armbian_26.5.1_Rpi4b_resolute_current_6.18.32_gnome_desktop.img.xz",
+    "dl_size": 1089000032,
+    "extract_size": 6396313600,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Armbian Resolute Minimal 26.5.1": {
+    "name": "Armbian Resolute Minimal 26.5.1",
+    "url": "https://dl.armbian.com/rpi4b/archive/Armbian_26.5.1_Rpi4b_resolute_current_6.18.32_minimal.img.xz",
+    "dl_size": 217532148,
+    "extract_size": 1828716544,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Armbian Trixie Minimal 26.5.1": {
+    "name": "Armbian Trixie Minimal 26.5.1",
+    "url": "https://dl.armbian.com/rpi4b/archive/Armbian_26.5.1_Rpi4b_trixie_current_6.18.32_minimal.img.xz",
+    "dl_size": 226922412,
+    "extract_size": 1937768448,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "DietPi OS (64-bit)": {
+    "name": "DietPi OS (64-bit)",
+    "url": "https://dietpi.com/downloads/images/DietPi_RPi5-ARMv8-Trixie.img.xz",
+    "dl_size": 193124904,
+    "extract_size": 1149407232,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "moOde audio player 10.3.0 (64-bit Trixie)": {
+    "name": "moOde audio player 10.3.0 (64-bit Trixie)",
+    "url": "https://github.com/moode-player/moode/releases/download/r1030/image_2026-07-14-moode-r1030-arm64-lite.zip",
+    "dl_size": 1581677352,
+    "extract_size": 5209325568,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "piCorePlayer 11.1.0 - 64bit": {
+    "name": "piCorePlayer 11.1.0 - 64bit",
+    "url": "https://repo.pcplayer.org/insitu/piCorePlayer11.1.0/piCorePlayer11.1.0-64Bit.img.xz",
+    "dl_size": 100730844,
+    "extract_size": 226492416,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "piCorePlayer 11.0.0 - 64bit": {
+    "name": "piCorePlayer 11.0.0 - 64bit",
+    "url": "https://repo.pcplayer.org/insitu/piCorePlayer11.0.0/piCorePlayer11.0.0-64Bit.img.xz",
+    "dl_size": 100621536,
+    "extract_size": 213909504,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "OctoPi (new experimental camera stack)": {
+    "name": "OctoPi (new experimental camera stack)",
+    "url": "https://github.com/OctoPrint/OctoPi-UpToDate/releases/download/1.1.0-1.11.8-20260624075052/octopi-1.1.0-1.11.8-20260624075052.zip",
+    "dl_size": 1376250533,
+    "extract_size": 3708814336,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "SimplyPrint OS (OctoPrint-based, for Marlin)": {
+    "name": "SimplyPrint OS (OctoPrint-based, for Marlin)",
+    "url": "https://github.com/SimplyPrint/SimplyPi/releases/download/1.1.0.op1.11.7.sp4.2.3/SimplyPi-1.1.0-sp4.2.3-octoprint1.11.7.img.zip",
+    "dl_size": 1498920291,
+    "extract_size": 3708814336,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "SimplyPrint Client OS (Raspberry Pi 4 & 5)": {
+    "name": "SimplyPrint Client OS (Raspberry Pi 4 & 5)",
+    "url": "https://download.simplyprint.io/client/images/simplyprint-client-rpi-arm64.img.zip",
+    "dl_size": 928628728,
+    "extract_size": 3502243840,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "SimplyPrint Bambu Lab Client OS (Raspberry Pi 4 & 5)": {
+    "name": "SimplyPrint Bambu Lab Client OS (Raspberry Pi 4 & 5)",
+    "url": "https://download.simplyprint.io/bambu/images/simplyprint-bambu-lab-rpi-arm64.img.zip",
+    "dl_size": 1025861237,
+    "extract_size": 3753902080,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Repetier-Server 1.4.18 / Image V38": {
+    "name": "Repetier-Server 1.4.18 / Image V38",
+    "url": "https://download4.repetier.com/files/server/images/Repetier-Server-Image_1_4_18_v38d.zip",
+    "dl_size": 2544482524,
+    "extract_size": 6592168448,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "DuetPi (64-bit)": {
+    "name": "DuetPi (64-bit)",
+    "url": "https://github.com/Duet3D/DuetPi/releases/download/trixie-2026-06-23/image_2026-06-23-DuetPi-arm64.zip",
+    "dl_size": 1728408966,
+    "extract_size": 5704253440,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "DuetPi (32-bit)": {
+    "name": "DuetPi (32-bit)",
+    "url": "https://github.com/Duet3D/DuetPi/releases/download/trixie-2026-06-23/image_2026-06-23-DuetPi.zip",
+    "dl_size": 1671551131,
+    "extract_size": 5041553408,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "DuetPi Lite (64-bit)": {
+    "name": "DuetPi Lite (64-bit)",
+    "url": "https://github.com/Duet3D/DuetPi/releases/download/trixie-2026-06-23/image_2026-06-23-DuetPi-lite-arm64.zip",
+    "dl_size": 1211362266,
+    "extract_size": 4211081216,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "DuetPi Lite (32-bit)": {
+    "name": "DuetPi Lite (32-bit)",
+    "url": "https://github.com/Duet3D/DuetPi/releases/download/trixie-2026-06-23/image_2026-06-23-DuetPi-lite.zip",
+    "dl_size": 1184988236,
+    "extract_size": 3816816640,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "OpenCCU 3.87.6.20260614 (Pi 5)": {
+    "name": "OpenCCU 3.87.6.20260614 (Pi 5)",
+    "url": "https://github.com/OpenCCU/OpenCCU/releases/download/3.87.6.20260614/OpenCCU-3.87.6.20260614-rpi5.zip",
+    "dl_size": 378554188,
+    "extract_size": 2418991616,
+    "table": {
+      "table": "dos",
+      "nparts": 3,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 3p, fs=['ext4', 'vfat']"
+  },
+  "OpenCCU 3.89.6.20260714-3f1a7e (Pi 5)": {
+    "name": "OpenCCU 3.89.6.20260714-3f1a7e (Pi 5)",
+    "url": "https://github.com/OpenCCU/OpenCCU/releases/download/snapshots/OpenCCU-3.89.6.20260714-3f1a7e-rpi5.zip",
+    "dl_size": 378991627,
+    "extract_size": 2418991616,
+    "result": "ERROR",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "nymea:core image": {
+    "name": "nymea:core image",
+    "url": "https://downloads.nymea.io/images/raspberrypi/nymea-core-image-raspios-trixie-2026-06-22.zip",
+    "dl_size": 1009675167,
+    "extract_size": 3674210304,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Gladys Assistant (64-bit, for Rpi 3, 4 & 5)": {
+    "name": "Gladys Assistant (64-bit, for Rpi 3, 4 & 5)",
+    "url": "https://gladysassistant.com/download/latest-64.zip",
+    "dl_size": 955592982,
+    "extract_size": 3556769792,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "openHABian (64 bit)": {
+    "name": "openHABian (64 bit)",
+    "url": "https://github.com/openhab/openhabian/releases/latest/download/openhabian-raspios64-latest-202602082146-crc8c0b8b7c.img.xz",
+    "dl_size": 1494693404,
+    "extract_size": 4034920448,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "openHABian (32 bit)": {
+    "name": "openHABian (32 bit)",
+    "url": "https://github.com/openhab/openhabian/releases/latest/download/openhabian-raspios32-latest-202602082134-crc1c5042db.img.xz",
+    "dl_size": 1482541200,
+    "extract_size": 3741319168,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Homebridge trixie (32bit)": {
+    "name": "Homebridge trixie (32bit)",
+    "url": "https://github.com/homebridge/homebridge-raspbian-image/releases/download/v2.0.0/image_2026-05-04-Homebridge-trixie-32bit.zip",
+    "dl_size": 1034273278,
+    "extract_size": 3531603968,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Homebridge trixie (64bit)": {
+    "name": "Homebridge trixie (64bit)",
+    "url": "https://github.com/homebridge/homebridge-raspbian-image/releases/download/v2.0.0/image_2026-05-04-Homebridge-trixie-64bit.zip",
+    "dl_size": 1097728828,
+    "extract_size": 3942645760,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "evcc": {
+    "name": "evcc",
+    "url": "https://github.com/evcc-io/images/releases/download/v2026-07.2/evcc_2026-07.2_rpi.img.zip",
+    "dl_size": 710054178,
+    "extract_size": 2952790016,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "FullpageOS (Stable)": {
+    "name": "FullpageOS (Stable)",
+    "url": "https://unofficialpi.org/Distros/FullPageOS/2025-04-01_2024-11-19-fullpageos-bookworm-armhf-lite-0.14.0.zip",
+    "dl_size": 1451812238,
+    "extract_size": 4182770688,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "FullpageOS (Nightly)": {
+    "name": "FullpageOS (Nightly)",
+    "url": "https://unofficialpi.org/Distros/FullPageOS/nightly/2025-10-07_2025-10-01-fullpageos-trixie-armhf-lite-1.0.0.zip",
+    "dl_size": 1457113995,
+    "extract_size": 4280288256,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "FullpageOS (RC)": {
+    "name": "FullpageOS (RC)",
+    "url": "https://unofficialpi.org/Distros/FullPageOS/rc/2026-05-28_2026-04-21-fullpageos-trixie-armhf-lite-1.0.0-rc1.zip",
+    "dl_size": 1562271470,
+    "extract_size": 4436526080,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "FullpageOS (RC) 64-bit": {
+    "name": "FullpageOS (RC) 64-bit",
+    "url": "https://unofficialpi.org/Distros/FullPageOS/rc/2026-05-28_2026-04-21-fullpageos-trixie-arm64-lite-1.0.0-rc1.zip",
+    "dl_size": 1583242510,
+    "extract_size": 4859102208,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "MoodleBox v4.11.1": {
+    "name": "MoodleBox v4.11.1",
+    "url": "https://github.com/moodlebox/moodlebox/releases/download/v4.11.1/moodlebox-4.11.1.img.xz",
+    "dl_size": 1546492756,
+    "extract_size": 6316621824,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Tournament Manager Display OS (2025/2026 Season)": {
+    "name": "Tournament Manager Display OS (2025/2026 Season)",
+    "url": "https://vextm.dwabtech.com/releases/v20240530220930/TM-RPiOS-20240530220930.img.xz",
+    "dl_size": 533029956,
+    "extract_size": 2453667840,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Web3 Pi v0.7.8 - 64bit": {
+    "name": "Web3 Pi v0.7.8 - 64bit",
+    "url": "https://github.com/Web3-Pi/Ethereum-On-Raspberry-Pi/releases/download/v0.7.8/Web3Pi_Single_Device.img.xz",
+    "dl_size": 1173005000,
+    "extract_size": 3946981888,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "SatNOGS (stable, 64-bit)": {
+    "name": "SatNOGS (stable, 64-bit)",
+    "url": "https://gitlab.com/api/v4/projects/4063376/packages/generic/raspios_satnogs/2026070200/image_2026-07-02-raspios-SatNOGS-arm64-lite.img.xz",
+    "dl_size": 2014161240,
+    "extract_size": 5083496448,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "SatNOGS (devel, 64-bit)": {
+    "name": "SatNOGS (devel, 64-bit)",
+    "url": "https://gitlab.com/api/v4/projects/4063376/packages/generic/raspios_satnogs/arm64/image_2026-07-01-raspios-SatNOGS-arm64-arm64-lite.img.xz",
+    "dl_size": 2016532004,
+    "extract_size": 5083496448,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "SatNOGS (stable, 32-bit)": {
+    "name": "SatNOGS (stable, 32-bit)",
+    "url": "https://gitlab.com/api/v4/projects/4063376/packages/generic/raspios_satnogs/2026070200/image_2026-07-02-raspios-SatNOGS-armhf-lite.img.xz",
+    "dl_size": 1905753056,
+    "extract_size": 4622123008,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "SatNOGS (devel, 32-bit)": {
+    "name": "SatNOGS (devel, 32-bit)",
+    "url": "https://gitlab.com/api/v4/projects/4063376/packages/generic/raspios_satnogs/master/image_2026-07-01-raspios-SatNOGS-master-armhf-lite.img.xz",
+    "dl_size": 1903419824,
+    "extract_size": 4622123008,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "ADS-B Feeder Image v3.0.13": {
+    "name": "ADS-B Feeder Image v3.0.13",
+    "url": "https://adsb.im/static/images/adsb-im-raspberrypi64-pi-2-3-4-5-v3.0.13.img.xz",
+    "dl_size": 430953892,
+    "extract_size": 2771386368,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "RaspAP 64-bit (arm64)": {
+    "name": "RaspAP 64-bit (arm64)",
+    "url": "https://github.com/RaspAP/raspap-webgui/releases/download/3.5.5/raspap-trixie-arm64-lite-3.5.5.img.zip",
+    "dl_size": 947947956,
+    "extract_size": 3498049536,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "RaspAP 32-bit (armhf)": {
+    "name": "RaspAP 32-bit (armhf)",
+    "url": "https://github.com/RaspAP/raspap-webgui/releases/download/3.5.5/raspap-trixie-armhf-lite-3.5.5.img.zip",
+    "dl_size": 916641635,
+    "extract_size": 3145728000,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "eBlockerOS 4.0.2 (64-bit)": {
+    "name": "eBlockerOS 4.0.2 (64-bit)",
+    "url": "https://downloads.eblocker.org/official/eBlocker-4.0.2-raspberry-pi-beta.img.xz",
+    "dl_size": 1144808612,
+    "extract_size": 4294967296,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "info-beamer OS": {
+    "name": "info-beamer OS",
+    "url": "https://sync.info-beamer.com/os/stable/260206-d98a90/install.img.gz",
+    "dl_size": 70067223,
+    "extract_size": 80740352,
+    "table": {
+      "table": "dos",
+      "nparts": 1,
+      "extended": false
+    },
+    "fs_types": [
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 1p, fs=['vfat']"
+  },
+  "info-beamer OS (testing)": {
+    "name": "info-beamer OS (testing)",
+    "url": "https://sync.info-beamer.com/os/testing/260709-34af8f/install.img.gz",
+    "dl_size": 69522579,
+    "extract_size": 82837504,
+    "table": {
+      "table": "dos",
+      "nparts": 1,
+      "extended": false
+    },
+    "fs_types": [
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 1p, fs=['vfat']"
+  },
+  "Yodeck Digital Signage Player": {
+    "name": "Yodeck Digital Signage Player",
+    "url": "https://player-image.yodeck.com/RaspberryPi5_Yodeck_2024-10-23.zip",
+    "dl_size": 1535164582,
+    "extract_size": 5368709120,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "1Play Digital Signage V17 (Pi4, Pi5)": {
+    "name": "1Play Digital Signage V17 (Pi4, Pi5)",
+    "url": "https://media.1play.tv/V17.zip",
+    "dl_size": 2024243116,
+    "extract_size": 5997854720,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Screenly Player (RPi-4 64bit, RPi-5 64bit)": {
+    "name": "Screenly Player (RPi-4 64bit, RPi-5 64bit)",
+    "url": "https://disk-images.screenlyapp.com/screenly-26.6.0-pi64-stable.img.zip",
+    "dl_size": 1009440952,
+    "extract_size": 4797055488,
+    "table": {
+      "table": "dos",
+      "nparts": 1,
+      "extended": false
+    },
+    "fs_types": [
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 1p, fs=['vfat']"
+  },
+  "Fugo One": {
+    "name": "Fugo One",
+    "url": "https://fugo.ai/compressed/os.img.xz",
+    "dl_size": 1073741824,
+    "extract_size": 4294967296,
+    "result": "ERROR",
+    "reason": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "3DPrinterOS": {
+    "name": "3DPrinterOS",
+    "url": "https://rpi-imager.3dprinteros.com/3DPrinterOS.zip",
+    "dl_size": 1058245530,
+    "extract_size": 4294967296,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Homey Self-Hosted Server": {
+    "name": "Homey Self-Hosted Server",
+    "url": "https://shs.homeycdn.net/Homey%20Self-Hosted%20Server%20for%20Raspberry%20Pi%20(2025-12-04).zip",
+    "dl_size": 954867460,
+    "extract_size": 3506438144,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "SD Card Boot": {
+    "name": "SD Card Boot",
+    "url": "https://github.com/raspberrypi/rpi-eeprom/releases/download/v2026.05.11-2712/rpi-boot-eeprom-recovery-2026-05-11-2712-sd.zip",
+    "dl_size": 839979,
+    "extract_size": 270532608,
+    "table": {
+      "table": "dos",
+      "nparts": 1,
+      "extended": false
+    },
+    "fs_types": [
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 1p, fs=['vfat']"
+  },
+  "NVMe/USB Boot": {
+    "name": "NVMe/USB Boot",
+    "url": "https://github.com/raspberrypi/rpi-eeprom/releases/download/v2026.05.11-2712/rpi-boot-eeprom-recovery-2026-05-11-2712-usb.zip",
+    "dl_size": 839980,
+    "extract_size": 270532608,
+    "table": {
+      "table": "dos",
+      "nparts": 1,
+      "extended": false
+    },
+    "fs_types": [
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 1p, fs=['vfat']"
+  },
+  "Network Boot": {
+    "name": "Network Boot",
+    "url": "https://github.com/raspberrypi/rpi-eeprom/releases/download/v2026.05.11-2712/rpi-boot-eeprom-recovery-2026-05-11-2712-network.zip",
+    "dl_size": 839989,
+    "extract_size": 270532608,
+    "table": {
+      "table": "dos",
+      "nparts": 1,
+      "extended": false
+    },
+    "fs_types": [
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 1p, fs=['vfat']"
+  },
+  "PINN": {
+    "name": "PINN",
+    "url": "https://github.com/procount/pinn/releases/download/p3.9.3/pinn-lite.img.zip",
+    "dl_size": 62690237,
+    "extract_size": 134217728,
+    "table": {
+      "table": "dos",
+      "nparts": 1,
+      "extended": false
+    },
+    "fs_types": [
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 1p, fs=['vfat']"
+  },
+  "Raspberry Pi OS Full (64-bit)": {
+    "name": "Raspberry Pi OS Full (64-bit)",
+    "url": "https://downloads.raspberrypi.com/raspios_full_arm64/images/raspios_full_arm64-2026-06-19/2026-06-18-raspios-trixie-arm64-full.img.xz",
+    "dl_size": 2055350556,
+    "extract_size": 9705619456,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Raspberry Pi OS Full (32-bit)": {
+    "name": "Raspberry Pi OS Full (32-bit)",
+    "url": "https://downloads.raspberrypi.com/raspios_full_armhf/images/raspios_full_armhf-2026-06-19/2026-06-18-raspios-trixie-armhf-full.img.xz",
+    "dl_size": 2003318024,
+    "extract_size": 8891924480,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Raspberry Pi OS (Legacy, 32-bit) Full": {
+    "name": "Raspberry Pi OS (Legacy, 32-bit) Full",
+    "url": "https://downloads.raspberrypi.com/raspios_oldstable_full_armhf/images/raspios_oldstable_full_armhf-2026-06-19/2026-06-18-raspios-bookworm-armhf-full.img.xz",
+    "dl_size": 2930968356,
+    "extract_size": 12591300608,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Raspberry Pi OS (Legacy, 64-bit) Full": {
+    "name": "Raspberry Pi OS (Legacy, 64-bit) Full",
+    "url": "https://downloads.raspberrypi.com/raspios_oldstable_full_arm64/images/raspios_oldstable_full_arm64-2026-06-19/2026-06-18-raspios-bookworm-arm64-full.img.xz",
+    "dl_size": 3300993500,
+    "extract_size": 16282288128,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Ubuntu Desktop 26.04 (64-bit)": {
+    "name": "Ubuntu Desktop 26.04 (64-bit)",
+    "url": "http://cdimage.ubuntu.com/releases/resolute/release/ubuntu-26.04-preinstalled-desktop-arm64+raspi.img.xz",
+    "dl_size": 3062043804,
+    "extract_size": 9510281728,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Ubuntu Desktop 24.04.4 LTS (64-bit)": {
+    "name": "Ubuntu Desktop 24.04.4 LTS (64-bit)",
+    "url": "http://cdimage.ubuntu.com/releases/noble/release/ubuntu-24.04.4-preinstalled-desktop-arm64+raspi.img.xz",
+    "dl_size": 2970649944,
+    "extract_size": 9558032896,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Ubuntu Server 24.04.4 LTS (64-bit)": {
+    "name": "Ubuntu Server 24.04.4 LTS (64-bit)",
+    "url": "http://cdimage.ubuntu.com/releases/noble/release/ubuntu-24.04.4-preinstalled-server-arm64+raspi.img.xz",
+    "dl_size": 1257196128,
+    "extract_size": 4139719168,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Bass Desktop PC - EMMC/SDCARD - Android 16 (RPi5/500/500+/CM5)": {
+    "name": "Bass Desktop PC - EMMC/SDCARD - Android 16 (RPi5/500/500+/CM5)",
+    "url": "https://github.com/Bliss-Bass/bass-rpi/releases/download/BassRPI-16-DesktopPC-qpr1-emmc-foss-202603231724/BassRPI-16-DesktopPC-qpr1-emmc-foss-202603231724-rpi5.zip",
+    "dl_size": 1084094248,
+    "extract_size": 15360000000,
+    "table": {
+      "table": "dos",
+      "nparts": 4,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 4p, fs=['ext4', 'vfat']"
+  },
+  "Bass Desktop PC - NVME - Android 16 (RPi5/500/500+/CM5)": {
+    "name": "Bass Desktop PC - NVME - Android 16 (RPi5/500/500+/CM5)",
+    "url": "https://github.com/Bliss-Bass/bass-rpi/releases/download/BassRPI-16-DesktopPC-qpr1-emmc-foss-202603231724/BassRPI-16-DesktopPC-qpr1-nvme-foss-202603231945-rpi5.zip",
+    "dl_size": 1084092974,
+    "extract_size": 15360000000,
+    "table": {
+      "table": "dos",
+      "nparts": 4,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 4p, fs=['ext4', 'vfat']"
+  },
+  "Bass Desktop PC - USB/SSD - Android 16 (RPi5/500/500+/CM5)": {
+    "name": "Bass Desktop PC - USB/SSD - Android 16 (RPi5/500/500+/CM5)",
+    "url": "https://github.com/Bliss-Bass/bass-rpi/releases/download/BassRPI-16-DesktopPC-qpr1-emmc-foss-202603231724/BassRPI-16-DesktopPC-qpr1-usb-foss-202603232216-rpi5.zip",
+    "dl_size": 1084093877,
+    "extract_size": 15360000000,
+    "table": {
+      "table": "dos",
+      "nparts": 4,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 4p, fs=['ext4', 'vfat']"
+  },
+  "Bass Tablet UI - Android 16 (RPi 5, 500, 500+) - SD Card Only": {
+    "name": "Bass Tablet UI - Android 16 (RPi 5, 500, 500+) - SD Card Only",
+    "url": "https://github.com/Bliss-Bass/bass-rpi/releases/download/BassRPI-16-TabletUI-foss-202510221844-rpi5/BassRPI-16-TabletUI-foss-202510221844-rpi5.zip",
+    "dl_size": 885893805,
+    "extract_size": 15360000000,
+    "table": {
+      "table": "dos",
+      "nparts": 4,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 4p, fs=['ext4', 'vfat']"
+  },
+  "Armbian Resolute KDE Plasma Desktop 26.5.1": {
+    "name": "Armbian Resolute KDE Plasma Desktop 26.5.1",
+    "url": "https://dl.armbian.com/rpi4b/archive/Armbian_26.5.1_Rpi4b_resolute_current_6.18.32_kde-plasma_desktop.img.xz",
+    "dl_size": 1458608540,
+    "extract_size": 8346664960,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Volumio": {
+    "name": "Volumio",
+    "url": "http://updates.volumio.org/pi/volumio/3.912/Volumio-3.912-2026-02-27-pi.zip",
+    "dl_size": 603025847,
+    "extract_size": 2946498560,
+    "table": {
+      "table": "dos",
+      "nparts": 3,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 3p, fs=['ext4', 'vfat']"
+  },
+  "Recalbox - Raspberry Pi 5": {
+    "name": "Recalbox - Raspberry Pi 5",
+    "url": "https://upgrade.recalbox.com/latest/rpi-imager/rpi5_64/recalbox-rpi5_64.img.xz",
+    "dl_size": 1555945352,
+    "extract_size": 6452248576,
+    "table": {
+      "table": "dos",
+      "nparts": 1,
+      "extended": false
+    },
+    "fs_types": [
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 1p, fs=['vfat']"
+  },
+  "OctoPi (stable)": {
+    "name": "OctoPi (stable)",
+    "url": "https://github.com/OctoPrint/OctoPi-UpToDate/releases/download/1.1.0-1.11.8-20260623094920/octopi-1.1.0-1.11.8-20260623094920.zip",
+    "dl_size": 1368058709,
+    "extract_size": 3708814336,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "MainsailOS 3.0.0 - Raspberry Pi (64-bit)": {
+    "name": "MainsailOS 3.0.0 - Raspberry Pi (64-bit)",
+    "url": "https://github.com/mainsail-crew/MainsailOS/releases/download/3.0.0/2026-05-06-MainsailOS-raspberry_pi-arm64-trixie-3.0.0.img.xz",
+    "dl_size": 1575379744,
+    "extract_size": 9521070080,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Home Assistant OS 18.1 (RPi 5)": {
+    "name": "Home Assistant OS 18.1 (RPi 5)",
+    "url": "https://github.com/home-assistant/operating-system/releases/download/18.1/haos_rpi5-64-18.1.img.xz",
+    "dl_size": 347121076,
+    "extract_size": 997216256,
+    "table": {
+      "table": "gpt",
+      "nparts": 8,
+      "extended": false
+    },
+    "fs_types": [
+      "erofs",
+      "ext4",
+      "raw",
+      "squashfs",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "gpt 8p, fs=['erofs', 'ext4', 'raw', 'squashfs', 'vfat']"
+  },
+  "Home Assistant OS 18.1 (Yellow)": {
+    "name": "Home Assistant OS 18.1 (Yellow)",
+    "url": "https://github.com/home-assistant/operating-system/releases/download/18.1/haos_yellow-18.1.img.xz",
+    "dl_size": 335084864,
+    "extract_size": 963661824,
+    "table": {
+      "table": "gpt",
+      "nparts": 8,
+      "extended": false
+    },
+    "fs_types": [
+      "erofs",
+      "ext4",
+      "raw",
+      "squashfs",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "gpt 8p, fs=['erofs', 'ext4', 'raw', 'squashfs', 'vfat']"
+  },
+  "DAKboard OS": {
+    "name": "DAKboard OS",
+    "url": "https://dakboard-downloads.nyc3.digitaloceanspaces.com/DAKboard-OS/dakboard-os-4.14.zip",
+    "dl_size": 2315604477,
+    "extract_size": 7307525632,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Anthias (Raspberry Pi 5)": {
+    "name": "Anthias (Raspberry Pi 5)",
+    "url": "https://github.com/Screenly/Anthias/releases/download/v2026.07.3/2026-07-16-anthias-pi5.img.xz",
+    "dl_size": 663259384,
+    "extract_size": 4483904512,
+    "table": {
+      "table": "dos",
+      "nparts": 6,
+      "extended": true
+    },
+    "result": "INCOMPATIBLE",
+    "reason": "MBR extended/logical partitions (IDP supports primaries only)"
+  },
+  "Raspberry Pi 3, 4, 400, 5 and 500 (64-bit)": {
+    "name": "Raspberry Pi 3, 4, 400, 5 and 500 (64-bit)",
+    "url": "https://kali.download/arm-images/kali-2026.2/kali-linux-2026.2-raspberry-pi-arm64.img.xz",
+    "dl_size": 3343178200,
+    "extract_size": 15330181120,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "FPP v9.5.3 Pi": {
+    "name": "FPP v9.5.3 Pi",
+    "url": "https://github.com/FalconChristmas/fpp/releases/download/9.5/FPP-v9.5.3-Pi.img.zip",
+    "dl_size": 1538114240,
+    "extract_size": 7130316800,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "LoLa OS 1": {
+    "name": "LoLa OS 1",
+    "url": "https://app.lola-pc.com/downloads/tools/LoLaOSv1.img.gz",
+    "dl_size": 2683905413,
+    "extract_size": 8002097664,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['ext4', 'vfat']"
+  },
+  "Clea OS Embedded for Raspberry Pi 5": {
+    "name": "Clea OS Embedded for Raspberry Pi 5",
+    "url": "https://secostorage.blob.core.windows.net/secosoftware-public/raspberry/raspberrypi5/scarthgap_2-02-00/seco_raspberrypi5_image-clea-os-embedded_6-12_scarthgap_2-02-00_20251128.rootfs.wic.bz2",
+    "dl_size": 565881493,
+    "extract_size": 2941901824,
+    "table": {
+      "table": "gpt",
+      "nparts": 3,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "gpt 3p, fs=['ext4', 'vfat']"
+  },
+  "Clea OS Things for Raspberry Pi 5": {
+    "name": "Clea OS Things for Raspberry Pi 5",
+    "url": "https://secostorage.blob.core.windows.net/secosoftware-public/raspberry/raspberrypi5/scarthgap_2-02-00/seco_raspberrypi5_image-clea-os-things_6-12_scarthgap_2-02-00_20251128.rootfs.wic.bz2",
+    "dl_size": 482484539,
+    "extract_size": 1398397952,
+    "table": {
+      "table": "gpt",
+      "nparts": 7,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "raw",
+      "squashfs",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "gpt 7p, fs=['ext4', 'raw', 'squashfs', 'vfat']"
+  },
+  "Clea OS Embedded for Pi Vision": {
+    "name": "Clea OS Embedded for Pi Vision",
+    "url": "https://secostorage.blob.core.windows.net/secosoftware-public/raspberry/cm5_pivision/scarthgap_2-02-00/seco_raspberrypi-cm5_pivision-cm5_image-clea-os-embedded_6-12_scarthgap_2-02-00_20251128.rootfs.wic.bz2",
+    "dl_size": 565875846,
+    "extract_size": 2941901824,
+    "table": {
+      "table": "gpt",
+      "nparts": 3,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "gpt 3p, fs=['ext4', 'vfat']"
+  },
+  "Clea OS Things for Pi Vision": {
+    "name": "Clea OS Things for Pi Vision",
+    "url": "https://secostorage.blob.core.windows.net/secosoftware-public/raspberry/cm5_pivision/scarthgap_2-02-00/seco_raspberrypi-cm5_pivision-cm5_image-clea-os-things_6-12_scarthgap_2-02-00_20251128.rootfs.wic.bz2",
+    "dl_size": 482481031,
+    "extract_size": 1398397952,
+    "table": {
+      "table": "gpt",
+      "nparts": 7,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "raw",
+      "squashfs",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "gpt 7p, fs=['ext4', 'raw', 'squashfs', 'vfat']"
+  },
+  "Android 17 (RPi 5) - SD Card Only": {
+    "name": "Android 17 (RPi 5) - SD Card Only",
+    "url": "https://s3.emteria.com/public/rpi-imager/rpi5-17.0.0-firmware.zip",
+    "dl_size": 1373660927,
+    "extract_size": 9608139264,
+    "table": {
+      "table": "gpt",
+      "nparts": 17,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "raw",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "gpt 17p, fs=['ext4', 'raw', 'vfat']"
+  },
+  "Android 16 (RPi 5) - SD Card Only": {
+    "name": "Android 16 (RPi 5) - SD Card Only",
+    "url": "https://s3.emteria.com/public/rpi-imager/rpi5-16.3.0-firmware.zip",
+    "dl_size": 1101572732,
+    "extract_size": 9608139264,
+    "table": {
+      "table": "gpt",
+      "nparts": 17,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "raw",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "gpt 17p, fs=['ext4', 'raw', 'vfat']"
+  },
+  "Android 15 (RPi 5) - SD Card Only": {
+    "name": "Android 15 (RPi 5) - SD Card Only",
+    "url": "https://s3.emteria.com/public/rpi-imager/rpi5-15.6.0-firmware.zip",
+    "dl_size": 1024411879,
+    "extract_size": 9608139264,
+    "table": {
+      "table": "gpt",
+      "nparts": 17,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "raw",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "gpt 17p, fs=['ext4', 'raw', 'vfat']"
+  },
+  "Android 14 (RPi 5) - SD Card Only": {
+    "name": "Android 14 (RPi 5) - SD Card Only",
+    "url": "https://s3.emteria.com/public/rpi-imager/rpi5-14.12.0-firmware.zip",
+    "dl_size": 992145607,
+    "extract_size": 9608139264,
+    "table": {
+      "table": "gpt",
+      "nparts": 17,
+      "extended": false
+    },
+    "fs_types": [
+      "ext4",
+      "raw",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "gpt 17p, fs=['ext4', 'raw', 'vfat']"
+  },
+  "TLXOS RPi 5.2.4 (latest)": {
+    "name": "TLXOS RPi 5.2.4 (latest)",
+    "url": "http://rpi.thinlinx.com/rpi-imager/rpi-5.2.4.img.xz",
+    "dl_size": 708295212,
+    "extract_size": 2619342848,
+    "table": {
+      "table": "dos",
+      "nparts": 2,
+      "extended": false
+    },
+    "fs_types": [
+      "LVM2_member",
+      "vfat"
+    ],
+    "schema": "IDP+PMAP valid",
+    "result": "CONVERTS",
+    "reason": "dos 2p, fs=['LVM2_member', 'vfat']"
+  }
+}
